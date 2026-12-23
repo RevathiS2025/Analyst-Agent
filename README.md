@@ -1,6 +1,6 @@
-# Analyst Agent
+# AI Analyst Agent
 
-A Python agent that checks a hardware company's sales every morning, tells the right owner when sales drop and
+An AI agent that checks a hardware company's sales every morning, tells the right owner when sales drop and
 why, and sends each stakeholder a one-page weekly digest. A personal project.
 
 **The rule:** code finds the problems and calculates every number. The AI only explains causes and writes words.

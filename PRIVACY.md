@@ -1,6 +1,6 @@
-# Privacy policy: Analyst Agent
+# Privacy policy: AI Analyst Agent
 
-Analyst Agent is a personal project. It runs
+AI Analyst Agent is a personal project. It runs
 on one person's own computer and is used only by that person.
 
 ## What the app accesses

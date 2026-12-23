@@ -1,6 +1,6 @@
-# Implementation Tasks: Analyst Agent
+# Implementation Tasks: AI Analyst Agent
 
-This document defines the complete, atomic, dependency-phased implementation plan for the **Analyst Agent**.
+This document defines the complete, atomic, dependency-phased implementation plan for the **AI Analyst Agent**.
 
 ### Core Architecture & Operating Principles
 1. **Separation of Concerns:** Plain Python code identifies anomalies, calculates all metrics, enforces boundaries, and decides recipient routing. The AI only investigates root causes and writes explanatory narrative.

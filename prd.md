@@ -1,4 +1,4 @@
-# PRD: Analyst Agent
+# PRD: AI Analyst Agent
 
 **Product owner:** Peter Pandey  
 **Primary stakeholder:** Bruce Haryali  

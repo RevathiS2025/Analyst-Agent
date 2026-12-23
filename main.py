@@ -1,4 +1,4 @@
-"""Analyst Agent. Run with no arguments for the daily 8 AM job.
+"""AI Analyst Agent. Run with no arguments for the daily 8 AM job.
 
   python main.py --scan [--day YYYY-MM-DD]   detection only, changes nothing
   python main.py --day YYYY-MM-DD            replay one day

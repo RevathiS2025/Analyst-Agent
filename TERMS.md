@@ -1,6 +1,6 @@
-# Terms of service: Analyst Agent
+# Terms of service: AI Analyst Agent
 
-Analyst Agent is a personal project. It is
+AI Analyst Agent is a personal project. It is
 not a commercial product or a public service.
 
 ## Who can use it
