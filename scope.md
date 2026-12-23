@@ -155,7 +155,7 @@ is attached as the record he can forward or file.
 
 ## The data
 
-It's already in MySQL (`atliq_digest`). Tables, columns, money formulas, owners and logins are all in
+It's already in MySQL (`analyst_agent`). Tables, columns, money formulas, owners and logins are all in
 **`data/data_dictionary.md`**.
 
 ## Not now

@@ -46,7 +46,7 @@ def validate(query):
     if not tables:
         raise SqlRejected(f"The query must read FROM {VIEW}.")
     for table in tables:
-        if table.replace("`", "").lower() not in (VIEW, f"atliq_digest.{VIEW}"):
+        if table.replace("`", "").lower() not in (VIEW, f"analyst_agent.{VIEW}"):
             raise SqlRejected(f"Only the view {VIEW} may be used, not '{table}'. "
                               f"(Do not use EXTRACT/TRIM ... FROM; use YEAR(date), MONTH(date).)")
     if re.search(r"\b(?:from|join)\s+[`\w.]+(?:\s+(?:as\s+)?\w+)?\s*,", q, re.I):

@@ -56,7 +56,7 @@ This document defines the complete, atomic, dependency-phased implementation pla
 - **Description:** Build dual context managers for MySQL connections: read-only access for agent operations and ingest access for advancing dates.
 - **Details:**
   - Implement `get_ro_connection()`:
-    - Connects to MySQL host `127.0.0.1:3306`, database `atliq_digest` using `MYSQL_USER` (`agent_ro`) and `MYSQL_PASSWORD`.
+    - Connects to MySQL host `127.0.0.1:3306`, database `analyst_agent` using `MYSQL_USER` (`agent_ro`) and `MYSQL_PASSWORD`.
     - Enforces read-only connection autocommit settings where applicable.
   - Implement `get_ingest_connection()`:
     - Connects using `MYSQL_INGEST_USER` (`agent_ingest`) and `MYSQL_INGEST_PASSWORD`.
@@ -437,7 +437,7 @@ python -m tests.test_phase3
 - **Description:** Read stakeholder briefs from private Google Docs via Google Docs API with local caching fallback.
 - **Details:**
   - Create `stakeholders.csv` with columns: `name,role,email,doc_link`.
-    - Initial row: Bruce Haryali, CEO, `bruce@atliq-demo.com`, Google Doc URL.
+    - Initial row: Bruce Haryali, CEO, `bruce@example.com`, Google Doc URL.
     - Seeding Bruce's context: Store starting text in `context/bruce_context.md`.
   - Extract Google Doc ID from `doc_link` URL.
   - Authenticate using `google-auth` with refresh token:

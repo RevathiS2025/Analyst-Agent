@@ -1,6 +1,6 @@
-# Data dictionary: atliq_digest
+# Data dictionary: analyst_agent
 
-MySQL schema `atliq_digest`. Fictional AtliQ Hardware sales, Wed 1 Apr to Sun 4 Oct 2026, money in
+MySQL schema `analyst_agent`. Fictional hardware-company sales, Wed 1 Apr to Sun 4 Oct 2026, money in
 USD. Built by the data team and already imported: file `01_silver_raw_data.sql`, then
 `02_gold_agent_layer.sql`.
 
@@ -78,7 +78,7 @@ cost per unit          = SUM(manufacturing_cost) / SUM(sold_qty)
 | North America | USA | Retailer | Rachel Lee | USA Retail Lead |
 
 Any market without its own row (for example Germany) goes to its region head. Emails are fictional
-(`first.last@atliq-demo.com`).
+(`first.last@example.com`).
 
 ## Logins (demo passwords; put them in `.env`)
 
@@ -87,7 +87,7 @@ Any market without its own row (for example Germany) goes to its region head. Em
 | `agent_ro` | (set in .env) | SELECT on `v_sales_daily`, `targets_daily`, `owners`, `settings`; SELECT and INSERT on `run_log` | Everything the agent reads, plus writing the run log |
 | `agent_ingest` | (set in .env) | SELECT on `sales_orders`; SELECT and UPDATE on `settings` | Only moving `as_of_date` forward |
 
-Connection: host `127.0.0.1`, port `3306`, database `atliq_digest`.
+Connection: host `127.0.0.1`, port `3306`, database `analyst_agent`.
 
 ## Normal patterns (not problems)
 

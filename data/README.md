@@ -1,6 +1,6 @@
 # Source data
 
-The agent runs on a fictional MySQL database, `atliq_digest`, for a hardware company. All names, customers and
+The agent runs on a fictional MySQL database, `analyst_agent`, for a hardware company. All names, customers and
 emails are made up. The data comes in two SQL files. Import them **in this order**, in MySQL Workbench or the
 `mysql` command line:
 
@@ -10,7 +10,7 @@ emails are made up. The data comes in two SQL files. Import them **in this order
 `data_dictionary.md` describes every column of the view the agent reads. The agent's AI reads the same file.
 
 ## 01_silver_raw_data.sql: the raw source data ("Silver")
-Drops and recreates the `atliq_digest` database, then loads the data as the business systems would hold it.
+Drops and recreates the `analyst_agent` database, then loads the data as the business systems would hold it.
 It holds quantities and rules only, never ready-made money figures.
 
 | Table | What it holds |

@@ -2,7 +2,7 @@
 # FILE 2 of 2: GOLD + agent layer. Import AFTER 01_silver_raw_data.sql.
 # Creates: agent support tables, the gold view v_sales_daily, and the two agent logins.
 
-USE atliq_digest;
+USE analyst_agent;
 
 # ---------- Agent support tables ----------
 CREATE TABLE targets_daily (
@@ -973,15 +973,15 @@ INSERT INTO targets_daily (date,region,net_sales_target) VALUES
 ('2026-10-04','MEA',125894.58),
 ('2026-10-04','North America',707472.74);
 INSERT INTO owners (owner_id,region,market,channel,name,role,email) VALUES
-(1,'APAC',NULL,NULL,'Sam Saxena','Regional Manager - APAC','sam.saxena@atliq-demo.com'),
-(2,'EU',NULL,NULL,'Hope Hegde','Regional Manager - EU','hope.hegde@atliq-demo.com'),
-(3,'North America',NULL,NULL,'Emily Carter','North America Sales Head','emily.carter@atliq-demo.com'),
-(4,'LATAM',NULL,NULL,'Diego Ramos','LATAM Sales Head','diego.ramos@atliq-demo.com'),
-(5,'MEA',NULL,NULL,'Shuri Shetty','Regional Manager - MEA','shuri.shetty@atliq-demo.com'),
-(6,'APAC','India',NULL,'Arjun Mehta','India Country Manager','arjun.mehta@atliq-demo.com'),
-(7,'APAC','India','E-Commerce','Sneha Rao','India E-Commerce Lead','sneha.rao@atliq-demo.com'),
-(8,'North America','USA',NULL,'Jake Miller','USA Country Manager','jake.miller@atliq-demo.com'),
-(9,'North America','USA','Retailer','Rachel Lee','USA Retail Lead','rachel.lee@atliq-demo.com');
+(1,'APAC',NULL,NULL,'Sam Saxena','Regional Manager - APAC','sam.saxena@example.com'),
+(2,'EU',NULL,NULL,'Hope Hegde','Regional Manager - EU','hope.hegde@example.com'),
+(3,'North America',NULL,NULL,'Emily Carter','North America Sales Head','emily.carter@example.com'),
+(4,'LATAM',NULL,NULL,'Diego Ramos','LATAM Sales Head','diego.ramos@example.com'),
+(5,'MEA',NULL,NULL,'Shuri Shetty','Regional Manager - MEA','shuri.shetty@example.com'),
+(6,'APAC','India',NULL,'Arjun Mehta','India Country Manager','arjun.mehta@example.com'),
+(7,'APAC','India','E-Commerce','Sneha Rao','India E-Commerce Lead','sneha.rao@example.com'),
+(8,'North America','USA',NULL,'Jake Miller','USA Country Manager','jake.miller@example.com'),
+(9,'North America','USA','Retailer','Rachel Lee','USA Retail Lead','rachel.lee@example.com');
 INSERT INTO settings (setting_key,setting_value) VALUES
 ('as_of_date','2026-09-30');
 
@@ -1027,13 +1027,13 @@ WHERE o.date <= (SELECT setting_value FROM settings WHERE setting_key = 'as_of_d
 
 # ---------- Agent logins (change the passwords if you like, then match them in .env) ----------
 CREATE USER IF NOT EXISTS 'agent_ro'@'localhost' IDENTIFIED BY 'change_me';
-GRANT SELECT ON atliq_digest.v_sales_daily TO 'agent_ro'@'localhost';
-GRANT SELECT ON atliq_digest.targets_daily TO 'agent_ro'@'localhost';
-GRANT SELECT ON atliq_digest.owners        TO 'agent_ro'@'localhost';
-GRANT SELECT ON atliq_digest.settings      TO 'agent_ro'@'localhost';
-GRANT SELECT, INSERT ON atliq_digest.run_log TO 'agent_ro'@'localhost';
+GRANT SELECT ON analyst_agent.v_sales_daily TO 'agent_ro'@'localhost';
+GRANT SELECT ON analyst_agent.targets_daily TO 'agent_ro'@'localhost';
+GRANT SELECT ON analyst_agent.owners        TO 'agent_ro'@'localhost';
+GRANT SELECT ON analyst_agent.settings      TO 'agent_ro'@'localhost';
+GRANT SELECT, INSERT ON analyst_agent.run_log TO 'agent_ro'@'localhost';
 
 CREATE USER IF NOT EXISTS 'agent_ingest'@'localhost' IDENTIFIED BY 'change_me';
-GRANT SELECT ON atliq_digest.sales_orders     TO 'agent_ingest'@'localhost';
-GRANT SELECT, UPDATE ON atliq_digest.settings TO 'agent_ingest'@'localhost';
+GRANT SELECT ON analyst_agent.sales_orders     TO 'agent_ingest'@'localhost';
+GRANT SELECT, UPDATE ON analyst_agent.settings TO 'agent_ingest'@'localhost';
 FLUSH PRIVILEGES;
