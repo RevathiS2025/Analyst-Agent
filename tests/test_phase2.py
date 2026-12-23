@@ -4,7 +4,7 @@ Rules are tested with fake numbers; only the last check touches the real databas
 """
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from src.config import ROOT, load_config
@@ -163,10 +163,11 @@ def cli_scan():
             return cur.fetchone()
 
     before = state()
-    scan = subprocess.run([sys.executable, "-m", "src.cli", "--scan", "--day", "2026-09-30"], cwd=ROOT,
+    as_of = date.fromisoformat(before[1])                      # the real date moves forward as the agent runs
+    scan = subprocess.run([sys.executable, "-m", "src.cli", "--scan", "--day", str(as_of)], cwd=ROOT,
                           capture_output=True, text=True, timeout=300)
     assert scan.returncode == 0 and "Done." in scan.stdout, scan.stdout + scan.stderr
-    refused = subprocess.run([sys.executable, "-m", "src.cli", "--scan", "--day", "2026-10-01"], cwd=ROOT,
+    refused = subprocess.run([sys.executable, "-m", "src.cli", "--scan", "--day", str(as_of + timedelta(days=1))], cwd=ROOT,
                              capture_output=True, text=True, timeout=300)
     assert refused.returncode == 2 and "after as_of_date" in refused.stdout, refused.stdout
     no_ai = subprocess.run([sys.executable, "-c", "import sys, src.cli; print('groq' in sys.modules)"], cwd=ROOT,

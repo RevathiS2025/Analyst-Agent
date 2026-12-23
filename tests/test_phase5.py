@@ -118,6 +118,9 @@ def message_id():
 def run_log_rows():
     with get_ro_connection(cfg) as conn:
         log = RunLog(cfg, conn)                                  # inside a transaction; rolled back below
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM run_log")
+        rows_before = cur.fetchone()[0]                          # real runs may already have logged rows
         log.write("new_data", D("2026-10-04"), "OK", {"target_date": D("2026-10-04"), "error_message": None,
                                                       "from": D("2026-09-30"), "to": D("2026-10-04")})
         log.write("daily_check", D("2026-10-01"), "OK", {"target_date": D("2026-10-01"), "error_message": None,
@@ -136,7 +139,7 @@ def run_log_rows():
         conn.rollback()
         cur = conn.cursor()
         cur.execute("SELECT COUNT(*) FROM run_log")
-        assert cur.fetchone()[0] == 0, "test rows were not rolled back"
+        assert cur.fetchone()[0] == rows_before, "test rows were not rolled back"
 
 
 def duplicates():
