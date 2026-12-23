@@ -1,0 +1,10 @@
+.venv/
+.env
+stakeholders.csv
+__pycache__/
+escalations/*.docx
+digests/*.docx
+logs/
+context/
+.agent.lock
+*.tmp
