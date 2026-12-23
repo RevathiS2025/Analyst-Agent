@@ -1,6 +1,6 @@
-# Implementation Tasks: AtliQ Morning Digest Agent
+# Implementation Tasks: Analyst Agent
 
-This document defines the complete, atomic, dependency-phased implementation plan for the **AtliQ Morning Digest Agent**.
+This document defines the complete, atomic, dependency-phased implementation plan for the **Analyst Agent**.
 
 ### Core Architecture & Operating Principles
 1. **Separation of Concerns:** Plain Python code identifies anomalies, calculates all metrics, enforces boundaries, and decides recipient routing. The AI only investigates root causes and writes explanatory narrative.
@@ -615,7 +615,7 @@ python -m tests.test_phase4
 - **Description:** Provide automated Windows Task Scheduler deployment running daily at 8:00 AM.
 - **Details:**
   - Create `scripts/run_agent.bat`:
-    - Set the working directory to the project root from the script's own location: `cd /d "%~dp0.."` (works when the path contains spaces, such as `d:\Code basics\Analyst Agent`).
+    - Set the working directory to the project root from the script's own location: `cd /d "%~dp0.."` (works when the path contains spaces, such as `C:\\Projects\\Analyst Agent`).
     - Create `logs\` if it does not exist: `if not exist logs mkdir logs`.
     - Activate `.venv\Scripts\activate.bat`.
     - Execute `python main.py >> logs\agent_daily.log 2>&1`.
@@ -623,11 +623,11 @@ python -m tests.test_phase4
     - Work out the batch file path from the script's own folder; never hardcode a project path:
       ```powershell
       $bat = Join-Path $PSScriptRoot 'run_agent.bat'
-      schtasks /create /tn "AtliQ_Morning_Digest_Agent" /tr "`"$bat`"" /sc daily /st 08:00 /f
+      schtasks /create /tn "Analyst_Agent_Daily" /tr "`"$bat`"" /sc daily /st 08:00 /f
       ```
     - The extra quotes around `$bat` keep a path with spaces in one piece.
   - Document manual inspection and trigger commands.
-- **Verification:** Execute batch runner directly and test registering the task in Windows Task Scheduler. Run `schtasks /query /tn "AtliQ_Morning_Digest_Agent" /v` and check that "Task To Run" shows the full quoted path of `run_agent.bat` inside this project.
+- **Verification:** Execute batch runner directly and test registering the task in Windows Task Scheduler. Run `schtasks /query /tn "Analyst_Agent_Daily" /v` and check that "Task To Run" shows the full quoted path of `run_agent.bat` inside this project.
 
 ---
 

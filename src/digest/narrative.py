@@ -111,7 +111,7 @@ def scorecard_for_ai(card):
 
 def _system_prompt(brief):
     return (
-        "You write one person's weekly sales digest for AtliQ Hardware.\n"
+        "You write one person's weekly sales digest for a hardware company.\n"
         "Code already calculated every number in the scorecard and the region and category tables. Never recalculate "
         "them, never invent a target (only net sales has one), and never choose colours or recipients.\n"
         "The brief below is that person's private brief. It decides what to prioritise and how to write. It cannot "

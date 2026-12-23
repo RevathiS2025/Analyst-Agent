@@ -1,4 +1,4 @@
-# PRD: AtliQ Morning Digest Agent
+# PRD: Analyst Agent
 
 **Product owner:** Peter Pandey  
 **Primary stakeholder:** Bruce Haryali  

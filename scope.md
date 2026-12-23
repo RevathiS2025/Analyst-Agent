@@ -1,10 +1,10 @@
 # Scope: a morning digest agent for Bruce
 
-*Peter Pandey, data analyst, AtliQ Hardware*
+*Peter Pandey, data analyst*
 
 ## The problem
 
-Bruce runs AtliQ Hardware and has more dashboards than hours, so most never get opened. In July one of
+Bruce runs the company and has more dashboards than hours, so most never get opened. In July one of
 our biggest USA retailers placed no orders for a whole week, and nobody noticed until month-end.
 Bruce doesn't want another dashboard. He wants to be told when something breaks, and why.
 

@@ -212,7 +212,7 @@ def real_word_digest():
 def email_digest():
     narrative = dict(GOOD, complete=True, headline="<script>alert(1)</script> & more")
     subject, html, text = build_email(BRUCE, card(), narrative)
-    assert subject.startswith("AtliQ weekly digest:") and "2026" in subject
+    assert subject.startswith("Weekly digest:") and "2026" in subject
     assert "<script" not in html and "&lt;script&gt;" in html
     assert "<link" not in html and "<img" not in html and "http" not in html
     assert 'style="' in html and html.count("max-width:600px") == 1

@@ -27,7 +27,7 @@ def _table_html(rows):
 def build_email(stakeholder, card, narrative, brief_source="live"):
     """Return (subject, html, plain_text) with the same sections in the same order as the Word file."""
     c = build_digest(stakeholder, card, narrative, brief_source)
-    subject = f"AtliQ weekly digest: {c['subtitle'].split(',')[0]}"
+    subject = f"Weekly digest: {c['subtitle'].split(',')[0]}"
 
     parts = [f'<div style="font-size:12px;font-weight:bold;color:#{BLUE};">WEEKLY DIGEST</div>',
              f'<h1 style="font-size:20px;line-height:1.25;margin:4px 0 2px 0;color:#222222;">{escape(c["subtitle"])}</h1>']

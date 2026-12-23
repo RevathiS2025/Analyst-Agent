@@ -205,7 +205,7 @@ def scheduler():
     bat = (ROOT / "scripts" / "run_agent.bat").read_text()
     ps = (ROOT / "scripts" / "setup_scheduler.ps1").read_text()
     assert 'cd /d "%~dp0.."' in bat and "if not exist logs mkdir logs" in bat and "python main.py" in bat
-    assert "$PSScriptRoot" in ps and "08:00" in ps and "AtliQ_Morning_Digest_Agent" in ps
+    assert "$PSScriptRoot" in ps and "08:00" in ps and "Analyst_Agent_Daily" in ps
     assert "AI-Agent-AlitQ" not in bat + ps and "d:\\" not in (bat + ps).lower()
     cmd = ("$e=$null;[void][System.Management.Automation.Language.Parser]::ParseFile("
            f"'{ROOT / 'scripts' / 'setup_scheduler.ps1'}',[ref]$null,[ref]$e);if($e){{$e;exit 1}}")

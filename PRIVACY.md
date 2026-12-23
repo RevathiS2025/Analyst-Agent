@@ -1,6 +1,6 @@
-# Privacy policy: AtliQ AI Agent
+# Privacy policy: Analyst Agent
 
-AtliQ AI Agent is a personal learning project built in the Codebasics Data Analytics Bootcamp. It runs
+Analyst Agent is a personal project. It runs
 on one person's own computer and is used only by that person.
 
 ## What the app accesses

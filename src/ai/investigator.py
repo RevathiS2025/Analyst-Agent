@@ -63,7 +63,7 @@ def _money(x):
 
 def _system_prompt():
     return (
-        "You are a sales analyst finding the cause of one sales drop at AtliQ Hardware.\n"
+        "You are a sales analyst finding the cause of one sales drop at a hardware company.\n"
         "Code already found the issue and calculated the numbers you are given. Do not recalculate them "
         "and do not decide who is told.\n"
         "Tools: run_sql (one SELECT on v_sales_daily) and submit_investigation. Make ONE tool call at a time. "

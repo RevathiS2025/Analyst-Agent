@@ -1,6 +1,6 @@
-# Terms of service: AtliQ AI Agent
+# Terms of service: Analyst Agent
 
-AtliQ AI Agent is a personal learning project built in the Codebasics Data Analytics Bootcamp. It is
+Analyst Agent is a personal project. It is
 not a commercial product or a public service.
 
 ## Who can use it
@@ -14,7 +14,7 @@ owner's Gmail, as described in the [privacy policy](PRIVACY.md).
 
 ## No warranty
 
-The app is provided as is, for learning. It works on fictional AtliQ Hardware data. Reports it produces
+The app is provided as is, for learning. It works on fictional sample data. Reports it produces
 should be checked by a person before anyone acts on them.
 
 ## Changes and removal

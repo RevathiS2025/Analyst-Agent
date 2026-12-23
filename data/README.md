@@ -1,6 +1,6 @@
 # Source data
 
-The agent runs on a fictional MySQL database, `atliq_digest`, for AtliQ Hardware. All names, customers and
+The agent runs on a fictional MySQL database, `atliq_digest`, for a hardware company. All names, customers and
 emails are made up. The data comes in two SQL files. Import them **in this order**, in MySQL Workbench or the
 `mysql` command line:
 
