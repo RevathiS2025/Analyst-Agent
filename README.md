@@ -9,6 +9,8 @@ why, and sends each stakeholder a one-page weekly digest. A personal project.
 
 https://github.com/user-attachments/assets/0bafb573-e867-437a-bc46-d2080060c155
 
+[Read the post on LinkedIn](https://lnkd.in/p/gc-zzwVt)
+
 ## About this project
 
 I built an AI analyst agent. It checks sales every morning, so nobody has to open a dashboard.
