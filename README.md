@@ -5,6 +5,35 @@ why, and sends each stakeholder a one-page weekly digest. A personal project.
 
 **The rule:** code finds the problems and calculates every number. The AI only explains causes and writes words.
 
+## Demo
+
+[![Watch the 2 minute demo](docs/demo-cover.png)](docs/ai-analyst-agent-demo.mp4)
+
+Click the image to watch the 2 minute demo.
+
+## About this project
+
+I built an AI analyst agent. It checks sales every morning, so nobody has to open a dashboard.
+
+I am learning AI by building with it.
+
+This project showed me where AI fits and where it does not.
+
+1. Code finds the drop and does the math.
+2. AI runs read only queries and explains the likely cause.
+3. AI guesses when you let it. I told it to stop at what the data shows.
+4. The market owner gets a short report by email.
+
+Built with Python, MySQL, Groq and Claude Code.
+
+The 2 minute demo runs on sample data.
+
+AI works fast, but it still needs someone to check its work.
+
+P.S. What would you hand to an AI agent first: reports, emails or data checks?
+
+#AIAgents #GenAI #DataAnalytics #Python #ClaudeCode #AnalystAgent
+
 ## What it does
 - **Daily alert:** finds a market + channel down more than 30% against its normal weekday level, or a regular
   customer with no orders. An AI investigates with read-only SQL, then a half-page Word report goes by email to the
