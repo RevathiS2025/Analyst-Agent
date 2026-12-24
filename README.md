@@ -7,9 +7,7 @@ why, and sends each stakeholder a one-page weekly digest. A personal project.
 
 ## Demo
 
-[![Watch the 2 minute demo](docs/demo-cover.png)](docs/ai-analyst-agent-demo.mp4)
-
-Click the image to watch the 2 minute demo.
+https://github.com/user-attachments/assets/0bafb573-e867-437a-bc46-d2080060c155
 
 ## About this project
 
